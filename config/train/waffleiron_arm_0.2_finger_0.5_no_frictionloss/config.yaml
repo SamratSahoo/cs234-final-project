@@ -1,0 +1,617 @@
+common:
+  action: use
+  clip: waffleiron-160-220-s04-u01
+  clip_name: waffleiron_use_01
+  clip_number: '01'
+  end_step: 220
+  hand: tesollo_hand
+  object: waffleiron
+  reference_data_timestamp:
+  - '20260205_002200.npy'
+  start_step: 160
+  subject: s04
+  with_arm: true
+curriculum_cfg:
+  collision_cfg:
+    group_interactions:
+    - - left_arm
+      - object
+    - - right_arm
+      - object
+    - - left_palm
+      - left_thumb
+    - - left_palm
+      - left_index
+    - - left_palm
+      - left_middle
+    - - left_palm
+      - left_ring
+    - - left_palm
+      - left_pinky
+    - - left_palm
+      - object
+    - - left_thumb
+      - left_index
+    - - left_thumb
+      - left_middle
+    - - left_thumb
+      - left_ring
+    - - left_thumb
+      - left_pinky
+    - - left_thumb
+      - object
+    - - left_index
+      - left_middle
+    - - left_index
+      - left_ring
+    - - left_index
+      - left_pinky
+    - - left_index
+      - object
+    - - left_middle
+      - left_ring
+    - - left_middle
+      - left_pinky
+    - - left_middle
+      - object
+    - - left_ring
+      - left_pinky
+    - - left_ring
+      - object
+    - - left_pinky
+      - object
+    - - tips
+      - object
+    - - right_palm
+      - right_thumb
+    - - right_palm
+      - right_index
+    - - right_palm
+      - right_middle
+    - - right_palm
+      - right_ring
+    - - right_palm
+      - right_pinky
+    - - right_palm
+      - object
+    - - right_thumb
+      - right_index
+    - - right_thumb
+      - right_middle
+    - - right_thumb
+      - right_ring
+    - - right_thumb
+      - right_pinky
+    - - right_thumb
+      - object
+    - - right_index
+      - right_middle
+    - - right_index
+      - right_ring
+    - - right_index
+      - right_pinky
+    - - right_index
+      - object
+    - - right_middle
+      - right_ring
+    - - right_middle
+      - right_pinky
+    - - right_middle
+      - object
+    - - right_ring
+      - right_pinky
+    - - right_ring
+      - object
+    - - right_pinky
+      - object
+    - - left_arm
+      - right_arm
+    - - left_wrist
+      - right_wrist
+    - - left_arm
+      - left_wrist
+    - - right_arm
+      - right_wrist
+    link_groups:
+      left_arm:
+      - panda_left_link0
+      - panda_left_link1
+      - panda_left_link2
+      - panda_left_link3
+      - panda_left_link4
+      - panda_left_link5
+      - panda_left_link6
+      - panda_left_link7
+      left_index:
+      - ll_dg_2_1
+      - ll_dg_2_2
+      - ll_dg_2_3
+      - ll_dg_2_4
+      left_middle:
+      - ll_dg_3_1
+      - ll_dg_3_2
+      - ll_dg_3_3
+      - ll_dg_3_4
+      left_palm:
+      - ll_dg_mount
+      - ll_dg_base
+      - ll_dg_palm
+      left_pinky:
+      - ll_dg_5_1
+      - ll_dg_5_2
+      - ll_dg_5_3
+      left_ring:
+      - ll_dg_4_1
+      - ll_dg_4_2
+      - ll_dg_4_3
+      - ll_dg_4_4
+      left_thumb:
+      - ll_dg_1_1
+      - ll_dg_1_2
+      - ll_dg_1_3
+      - ll_dg_1_4
+      left_wrist:
+      - panda_left_link8
+      object:
+      - bottom
+      - top
+      right_arm:
+      - panda_link0
+      - panda_link1
+      - panda_link2
+      - panda_link3
+      - panda_link4
+      - panda_link5
+      - panda_link6
+      - panda_link7
+      right_index:
+      - rl_dg_2_1
+      - rl_dg_2_2
+      - rl_dg_2_3
+      - rl_dg_2_4
+      right_middle:
+      - rl_dg_3_1
+      - rl_dg_3_2
+      - rl_dg_3_3
+      - rl_dg_3_4
+      right_palm:
+      - rl_dg_mount
+      - rl_dg_base
+      - rl_dg_palm
+      right_pinky:
+      - rl_dg_5_1
+      - rl_dg_5_2
+      - rl_dg_5_3
+      right_ring:
+      - rl_dg_4_1
+      - rl_dg_4_2
+      - rl_dg_4_3
+      - rl_dg_4_4
+      right_thumb:
+      - rl_dg_1_1
+      - rl_dg_1_2
+      - rl_dg_1_3
+      - rl_dg_1_4
+      right_wrist:
+      - panda_link8
+      tips:
+      - ll_dg_1_tip
+      - ll_dg_2_tip
+      - ll_dg_3_tip
+      - ll_dg_4_tip
+      - ll_dg_5_tip
+      - rl_dg_1_tip
+      - rl_dg_2_tip
+      - rl_dg_3_tip
+      - rl_dg_4_tip
+      - rl_dg_5_tip
+  curriculum_cfg:
+    action_residual_clip_arm_max: 7
+    action_residual_clip_distribution_range: 0.2
+    action_residual_finger_clip_constant: 2
+    action_residual_first_update_epoch: 400
+    action_residual_update_amount: 0.2
+    action_residual_update_freq: 25
+    bc_finger_start: 1.0
+    bc_start: 1.0
+    class_name: SpatialAugmentCurriculum
+    epochs_first_stage: 400
+    epochs_until_normal: 700
+    every_n_epochs_next_stage: 100
+    num_stages: 4
+    schedule: linear
+    seed: 42
+    turn_off_bc_reward_decay: true
+    turn_off_bc_reward_epoch: -1
+    type: spatial_augment
+    use_action_residual_curriculum: false
+  demo_data: null
+  device: cuda:0
+  env_cfg:
+    action_clip: 1
+    action_scale: 1
+    camera_kwargs:
+      back:
+        fov: 25
+        lookat:
+        - 0
+        - -0.15
+        - 1
+        pos:
+        - 0.4
+        - 1.5
+        - 1.8
+        res:
+        - 324
+        - 324
+      front:
+        fov: 30
+        lookat:
+        - 0
+        - -0.1
+        - 1.2
+        pos:
+        - 0
+        - -1.6
+        - 2.2
+        res:
+        - 324
+        - 324
+      wrist_cam_left:
+        fov: 40
+        offset_T:
+        - - -1
+          - 0
+          - 0
+          - 0
+        - - 0
+          - -1
+          - 0
+          - -0.07
+        - - 0
+          - 0
+          - 1
+          - 0.2
+        - - 0
+          - 0
+          - 0
+          - 1
+        res:
+        - 224
+        - 224
+      wrist_cam_right:
+        fov: 40
+        offset_T:
+        - - 1
+          - 0
+          - 0
+          - 0
+        - - 0
+          - 1
+          - 0
+          - 0.07
+        - - 0
+          - 0
+          - 1
+          - 0.2
+        - - 0
+          - 0
+          - 0
+          - 1
+        res:
+        - 224
+        - 224
+    cardboard_pos:
+    - 0
+    - -0.08
+    - 0.9
+    cardboard_quat:
+    - 1
+    - 0
+    - 0
+    - 0
+    chunk_ep_length: -1
+    control_frequency: 60
+    dt: 0.01666666666
+    early_reset_aux_thres:
+      bc: 0
+      con: 0
+      imi: 0
+      pos_dist: 0.5
+      rot_dist: 1
+    early_reset_interval: 5
+    early_reset_threshold: 3
+    end: 220
+    env_frequency: 60.0
+    env_spacing:
+    - 2
+    - 2
+    episode_length: 118
+    is_eval: false
+    max_video_frames: 146
+    n_envs_per_row: null
+    num_envs: 2300
+    obs_clip: 5
+    observe_contact_force: true
+    observe_tip_dist: true
+    plane_urdf_path: urdf/plane/plane.urdf
+    rand_init_noise: false
+    rand_init_noise_std: 0.3
+    rand_init_ratio: 0
+    record_video: true
+    render_camera: front
+    render_depth: true
+    render_segmentation: false
+    save_freq: 100
+    scene_kwargs:
+      batch_dofs_info: false
+      dt: 0.01666666666
+      enable_joint_limit: true
+      enable_self_collision: true
+      max_collision_pairs: 100
+      n_rendered_envs: 1
+      raytrace: false
+      show_fps: false
+      show_viewer: false
+      substeps: 5
+      use_visualizer: true
+      visualize_contact: false
+      zero_gravity: false
+    show_reference_keypoints: false
+    start: 160
+    texture_cardbox: false
+    use_contact_reward: true
+    use_dynamic_ert: false
+    use_rl_games: true
+  group_collisions: false
+  object_cfgs:
+    box:
+      actuated: false
+      override_asset_path: ${PROJECT_ROOT_DIR}/assets/waffleiron/waffleiron_decomp.urdf
+      base_init_pos:
+      - 0.0597
+      - -0.2476
+      - 1.2059
+      base_init_qpos:
+      - 0
+      base_init_quat:
+      - 0.496
+      - -0.498
+      - -0.498
+      - 0.508
+      color: null
+      convexify: true
+      fixed: false
+      force_range: 200
+      kp: 1000
+      kv: 100
+      name: waffleiron
+      texture_object: false
+  rand_cfg:
+    com:
+    - -0.05
+    - 0.05
+    correlated_observation_noise_range:
+    - -0.005
+    - 0.005
+    cut_off_max_rot: null
+    cut_off_min_rot: null
+    cut_off_trans_x: null
+    cut_off_trans_y: null
+    default_cardboard_pos:
+    - 0
+    - -0.08
+    - 0.9
+    external_force: true
+    force_prob: 0.5
+    force_scale: 8
+    force_xy_only: true
+    friction:
+    - 1
+    - 2
+    frictionloss_range:
+    - 50
+    - 60
+    hand_friction:
+    - 1
+    - 1.5
+    hand_friction_range:
+    - 0.5
+    - 1.5
+    keys_to_transform:
+    - object
+    - wrist_pose
+    - kpts_pos
+    - contact_links
+    mass:
+    - 0.5
+    - 1.5
+    mass_bottom:
+    - 5
+    - 100
+    mass_top:
+    - 0.5
+    - 1.5
+    max_rot_rad: 0.07
+    max_trans_x: 0.15
+    max_trans_y: 0.05
+    max_trans_z: 0
+    max_wrist_offset_x: 0.15
+    max_wrist_offset_y: 0.15
+    max_wrist_offset_z: 0.15
+    min_episodes_randomize_reference: 10
+    min_rot_rad: -0.07
+    min_trans_x: -0.15
+    min_trans_y: -0.05
+    min_trans_z: 0
+    min_wrist_offset_x: -0.05
+    min_wrist_offset_y: -0.1
+    min_wrist_offset_z: -0.02
+    object_stiffness_range:
+    - 3
+    - 8
+    override_scale: 1
+    percent_envs_needed_to_rand: 0.015
+    prob_override_randomize_reference: 0.3
+    rand_ref_start_idx: 0
+    randomize: true
+    scale_range:
+    - 0.7
+    - 1.3
+    scale_runs: 6
+    torque_scale: 0
+    types:
+      com: true
+      friction: true
+      frictionloss: false
+      hand_friction: true
+      mass: true
+      mass_bottom: true
+      mass_top: true
+      object_stiffness: false
+      observation_noise_correlated: true
+      reference: true
+      scale: false
+      wrist_pos: true
+    z_force_scale: 8
+  retarget_data: null
+  reward_cfg:
+    action_penalty: 0
+    bc_beta: 500
+    bc_finger_rew_weight: 0
+    bc_rew_weight: 0
+    contact_a: 100
+    contact_b: 5
+    contact_beta: 10
+    contact_per_link_max_force: 50
+    contact_per_link_rew_beta: 10
+    contact_rew_function: exp
+    contact_rew_weight: 0
+    contact_within_demo_threshold: 0.1
+    dexmachina_contact_rew: false
+    force_penalty: 0
+    force_penalty_threshold: 500
+    imi_fingertip_beta: 20
+    imi_freespace_weight: 0
+    imi_rew_weight: 0
+    imi_wrist_pos_beta: 10
+    imi_wrist_rot_beta: 3
+    is_bimanual: false
+    obj_arti_beta: 5
+    obj_pos_beta: 10
+    obj_rot_beta: 1
+    objdex_baseline: false
+    parallel_align_rew_weight: 112
+    retarget_objframe: true
+    sustained_contact_rew_weight: 55
+    task_freespace_weight: 0
+    task_rew_weight: 6
+    vel_arm_penalty: 0.01
+    vel_finger_penalty: 0.005
+  robot_cfgs:
+    left:
+      absolute_finger_scales:
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      absolute_scales:
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.3
+      action_mode: joint_delta_on_demo_arm_fingers
+      action_moving_avg: 1
+      joint_limit_padding: 0.2
+      name: tesollo_hand_left
+      use_saved_targets: false
+      visualization: true
+      with_arm: true
+      wrist_only: false
+    right:
+      absolute_finger_scales:
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      - 0.5
+      absolute_scales:
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.2
+      - 0.3
+      action_mode: joint_delta_on_demo_arm_fingers
+      action_moving_avg: 1
+      joint_limit_padding: 0.2
+      name: tesollo_hand_right
+      use_saved_targets: false
+      visualization: true
+      with_arm: true
+      wrist_only: false
+  visualize_contact: false
+experiment_cfg:
+  agent_data: ${PROJECT_ROOT_DIR}/config/train/${CONFIG_FOLDER_NAME}/agent.yaml
+  agent_yaml:  ${PROJECT_ROOT_DIR}/config/train/${CONFIG_FOLDER_NAME}/agent.yaml
+  bc_coef: 0.2
+  checkpoint: null
+  clip: waffleiron-160-220-s04-u01
+  demo_data: ${PROJECT_ROOT_DIR}/reference_data/waffleiron/waffleiron_use_01-160-220-20260205_002200.npy
+  horizon: 32
+  keys_to_name_the_experiment:
+  - robot
+  - clip
+  - horizon
+  - bc_finger_rew_weight
+  - bc_coef
+  - action_penalty
+  - force_penalty
+  - max_rot_rad
+  - min_rot_rad
+  learning_rate: 0.0003
+  max_epochs: 5000
+  override_experiment_name: ${CONFIG_FOLDER_NAME}
+  override_train_kwargs: null
+  retarget_data: ${PROJECT_ROOT_DIR}/reference_data/waffleiron/waffleiron_use_01-160-220-20260205_002200.npy
+  robot: tesollo_hand
+  seed: 42
+  splice_data: false
+  wandb_entity: samratsahoo-stanford-university
+  wandb_project: PROGRESS
+  warmup_epochs: 15

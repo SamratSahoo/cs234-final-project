@@ -1,0 +1,120 @@
+<robot name="waffleiron">
+  <material name="obj_color">
+    <color rgba="1.0 0.423529411765 0.0392156862745 1.0"/>
+  </material>
+  <joint name="rotation" type="revolute">
+    <origin xyz="0.0 0.0 0.0"/>
+    <axis xyz="0 0 -1"/>
+    <parent link="bottom"/>
+    <child link="top"/>
+    <dynamics damping="0.0" friction="0.000"/>
+    <limit effort="1000" velocity="200" lower="0" upper="2.8"/>
+  </joint>
+  <link name="bottom">
+    <inertial>
+      <origin rpy="0.001992789349100054 0.002529068396471172 0.004490094021441377" xyz="0.114742356116931 0.041146921456762 0.056558236894591"/>
+      <mass value="1.068060912552084"/>
+      <inertia ixx="0.003116644233976687" ixy="-0.0013771682325362572" ixz="7.584763849372449e-05" iyy="0.026451431243829187" iyz="5.866537568391634e-06" izz="0.023546023319482624"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny.stl"/>
+      </geometry>
+      <material name="obj_color"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny_part0.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny_part1.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny_part2.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny_part3.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny_part4.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny_part5.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="bottom_watertight_tiny_part6.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="top">
+    <inertial>
+      <origin rpy="0.0002415293256200118 0.0003741848138325245 0.0006047615474682893" xyz="0.126346502894568 0.001553669070184 0.057079563353804"/>
+      <mass value="0.1445078911604559"/>
+      <inertia ixx="0.00037615650534802265" ixy="-0.00012036669197639587" ixz="1.7304430013829356e-05" iyy="0.00220018486796234" iyz="-6.371768777829321e-07" izz="0.0018567078293591603"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="top_watertight_tiny.stl"/>
+      </geometry>
+      <material name="obj_color"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="top_watertight_tiny_part1.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="top_watertight_tiny_part2.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="top_watertight_tiny_part3.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="top_watertight_tiny_part4.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="top_watertight_tiny_part5.obj"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="top_watertight_tiny_part6.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <disable_collisions link1="bottom" link2="top"/>
+</robot>

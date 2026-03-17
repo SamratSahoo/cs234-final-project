@@ -1,0 +1,116 @@
+params:
+  seed: 42
+  env:
+    clip_observations: 5.0
+    clip_actions: 1.0
+  algo:
+    name: a2c_continuous
+  model:
+    name: continuous_a2c_logstd
+  network:
+    name: actor_critic
+    separate: false
+    space:
+      continuous:
+        mu_activation: None
+        sigma_activation: None
+        mu_init:
+          name: default
+        sigma_init:
+          name: const_initializer
+          val: 0
+        fixed_sigma: true
+    mlp:
+      units:
+      - 1024
+      - 1024
+      - 512
+      - 256
+      - 128
+      activation: elu
+      d2rl: false
+      initializer:
+        name: default
+        actor_last_layer_init:
+          name: glorot_uniform_initializer
+          gain: 0.01
+      regularizer:
+        name: None
+  load_checkpoint: false
+  load_path: ''
+  config:
+    name: xhand
+    env_name: rlgpu
+    device: cuda:0
+    device_name: cuda:0
+    multi_gpu: false
+    ppo: true
+    mixed_precision: false
+    normalize_input: false
+    normalize_value: true
+    value_bootstrap: true
+    num_actors: 5500
+    reward_shaper:
+      scale_value: 0.1
+    normalize_advantage: true
+    gamma: 0.99
+    tau: 0.95
+    learning_rate: 0.0003
+    lr_schedule: adaptive
+    schedule_type: standard
+    kl_threshold: 0.008
+    score_to_win: 100000
+    max_epochs: 4010
+    save_best_after: 10
+    save_frequency: 100
+    print_stats: true
+    grad_norm: 1.0
+    entropy_coef: 0.0
+    truncate_grads: true
+    e_clip: 0.2
+    horizon_length: 32
+    minibatch_size: 44000
+    mini_epochs: 6
+    critic_coef: 4
+    clip_value: true
+    seq_length: 4
+    bounds_loss_coef: 0.0
+    clip_actions: true
+    player:
+      deterministic: true
+      games_num: 100000
+      print_stats: true
+    train_dir: ${PROJECT_ROOT_DIR}/logs/rl_games/tesollo_hand/tesollo-data_augment_waffleiron160-220-s04-u01_B8192_hybrid_thres0.6_ho16_imi0.3_con3.0/nn/augmented_data/training
+    full_experiment_name: s6_box_01
+    num_steps_per_env: 16
+    bc_coef: 0.2
+    bc_loss_on_actor: true
+    bc_coeff_exp_annealing_wrist_rate: 0.002
+    bc_coeff_exp_annealing_fingers_rate: 0.01
+    bc_coeff_exp_annealing_wrist_floor: 0.02
+    bc_coeff_exp_annealing_fingers_floor: 0.02
+    bc_base_target_is_zero: true
+    bc_fingers_target_is_zero: true
+    bc_finger_loss: false
+    expert_idxes:
+      left_base:
+      - - 115
+        - 121
+      - - 0
+        - 7
+      left_fingers:
+      - - 121
+        - 133
+      - - 7
+        - 27
+      right_base:
+      - - 248
+        - 254
+      - - 27
+        - 34
+      right_fingers:
+      - - 254
+        - 266
+      - - 34
+        - 54
+    separate_actor_critic_network: false
